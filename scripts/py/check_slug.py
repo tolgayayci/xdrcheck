@@ -29,6 +29,7 @@ URL_FILES = {
     "release/Dockerfile": "OCI image source label",
     "guide/checklist.mdx": "a link from the published guide to the rule pages",
     "lint/internal/ruledoc/ruledoc.go": "the rule-page base URL SARIF output links to",
+    "apps/docs/docs.json": "the GitHub button in the docs site's navbar",
 }
 # Files that name the action by its real owner/repo in a `uses:` step, and why.
 ACTION = re.compile(r"uses:\s*" + OWNER + "/" + REPO + r"@v\d")
