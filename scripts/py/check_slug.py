@@ -30,6 +30,9 @@ URL_FILES = {
     "guide/checklist.mdx": "a link from the published guide to the rule pages",
     "lint/internal/ruledoc/ruledoc.go": "the rule-page base URL SARIF output links to",
 }
+# Files that name the action by its real owner/repo in a `uses:` step, and why.
+ACTION = re.compile(r"uses:\s*" + OWNER + "/" + REPO + r"@v\d")
+ACTION_FILES = {"README.md": "the Action step on the front page, copied as is into workflows"}
 DERIVED_IMAGE = re.compile(r"ghcr\.io/\$\{\{\s*github\.repository")
 REMOTE_WORKFLOW = re.compile(r"uses:\s*[\w.-]+/[\w.-]+/\.github/workflows/")
 # The two checkers hold the allowed forms as patterns.
@@ -60,6 +63,8 @@ def check_text(path, text):
                 continue
             if pre.endswith("https://github.com/") and URL.match(line, s - len("https://github.com/")) \
                     and path in URL_FILES:
+                continue
+            if path in ACTION_FILES and ACTION.search(line[max(0, s - 12): s + len(OWNER + REPO) + 4]):
                 continue
             bad.append((path, n, f"hardcoded owner/repo {m.group(0)!r} (write OWNER/REPO or derive it): {ctx[:80].strip()}"))
         if DERIVED_IMAGE.search(line):
@@ -101,6 +106,7 @@ def self_test():
         "scripts/f.sh": "IMAGE=ghcr.io/" + OWNER + "/" + REPO + "-core-next\n",
         "docs/g.md": "curl https://github.com/OWNER/REPO/releases/download/v1/x\n",
         ".github/workflows/y.yml": "    uses: ./.github/workflows/sdk.yml\n",
+        "README.md": "- uses: " + OWNER + "/" + REPO + "@v30.0.0\n",
         "NOTICE": "formerly stellar-" + "xdr-cap-" + "coverage\n",
     }
     failed = 0

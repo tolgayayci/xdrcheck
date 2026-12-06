@@ -97,10 +97,11 @@ ALLOWED = re.compile("|".join([
 LABELS_EXEMPT = ("corpus/plan.json", "corpus/schema/examples/plan/")
 # The GitHub module path is the repository's public import path, and the core-next image name is fixed to the
 # public name; the named maintainer is written in one form, `Tolga Yaycı ([@tolgayayci](https://github.com/tolgayayci))`
-# (docs/maintenance.md section 2). These are the only allowed occurrences of the handle (scripts/py/check_slug.py
-# limits where the repository ones may appear).
+# (docs/maintenance.md section 2); the README's Action step names the action as `uses: <owner>/xdrcheck@v<version>`.
+# These are the only allowed occurrences of the handle (scripts/py/check_slug.py limits where the repository ones may
+# appear).
 HANDLE = re.compile(r"(?i)tolga")
-HANDLE_OK = re.compile(r"github\.com/tolgayayci/xdrcheck\b|ghcr\.io/tolgayayci/xdrcheck-core-next\b|Tolga Yaycı \(\[@tolgayayci\]|\[@tolgayayci\]\(https://github\.com/|github\.com/tolgayayci\)")
+HANDLE_OK = re.compile(r"github\.com/tolgayayci/xdrcheck\b|ghcr\.io/tolgayayci/xdrcheck-core-next\b|Tolga Yaycı \(\[@tolgayayci\]|\[@tolgayayci\]\(https://github\.com/|github\.com/tolgayayci\)|uses: tolgayayci/xdrcheck@v\d")
 # Files that hold the rules themselves, or that never ship: only the private-name rules apply to them.
 SKIP = {"scripts/py/check_public.py", "scripts/py/check_slug.py", ".gitignore"}
 BINARY = (".zst", ".xdr", ".gz", ".wasm", ".b64", ".png", ".jar", ".lock", ".woff2", ".woff", ".ttf")
